@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Центр образовательных технологий: проектирование образовательных систем, методическое сопровождение, развитие педагогических кадров и международное сотрудничество Россия — Узбекистан.">
+<title>Центр образовательных технологий</title>
+<style>
+:root{
+  --ink:#183b3a;--deep:#123331;--teal:#2f716b;--mint:#e9f2ef;--sage:#d7e5df;
+  --paper:#fbfcfa;--muted:#627573;--line:#dce6e1;--white:#fff;--gold:#c6a66b;
+  --shadow:0 18px 50px rgba(20,55,51,.09);--radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,calc(100% - 44px));margin:auto}
+.topline{height:5px;background:linear-gradient(90deg,var(--deep),var(--teal),#9bbcaf)}
+header{position:sticky;top:0;z-index:20;background:rgba(251,252,250,.93);backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,230,225,.8)}
+.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:13px;font-weight:750;letter-spacing:.01em}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:17px;letter-spacing:.08em}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+nav{display:flex;align-items:center;gap:25px;font-size:13px;color:#46615e}
+nav a:hover{color:var(--teal)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 21px;font-size:13px;font-weight:700;transition:.2s;border:1px solid transparent}
+.nav-cta,.btn-primary{background:var(--teal);color:#fff}
+.nav-cta:hover,.btn-primary:hover{background:var(--deep);transform:translateY(-2px)}
+.btn-secondary{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.07)}
+.btn-secondary:hover{background:rgba(255,255,255,.16)}
+.menu-toggle{display:none;background:none;border:0;color:var(--ink);font-size:25px}
+.hero{position:relative;overflow:hidden;background:var(--deep);color:#fff;padding:100px 0 90px}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
+.hero:before{width:620px;height:620px;right:-120px;top:-260px}
+.hero:after{width:420px;height:420px;right:-20px;top:-160px}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:70px;align-items:center}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a9c8bd;font-weight:700}
+h1{font-size:clamp(40px,5.4vw,68px);line-height:1.08;letter-spacing:-.045em;margin:22px 0 24px;max-width:760px}
+.hero p{font-size:18px;color:#d6e5df;max-width:680px;margin:0 0 30px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-note{border-left:1px solid rgba(255,255,255,.28);padding:12px 0 12px 28px;color:#c6d9d2;font-size:14px;max-width:300px}
+.hero-note strong{display:block;color:#fff;font-size:23px;margin-bottom:8px;line-height:1.3}
+.hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:35px}
+.hero-tags span{border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 12px;font-size:11px;color:#d9e8e2}
+section{padding:88px 0}
+.section-head{max-width:760px;margin-bottom:38px}
+.kicker{color:var(--teal);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.16;letter-spacing:-.035em;margin:12px 0 17px}
+.lead{font-size:17px;color:var(--muted);margin:0}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:start}
+.intro-aside{background:var(--mint);border-radius:var(--radius);padding:30px}
+.intro-aside strong{font-size:19px;display:block;line-height:1.4;margin-bottom:12px}
+.intro-aside p{color:#526b67;margin:0}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:28px}
+.value{border-top:2px solid var(--sage);padding-top:15px}
+.value b{display:block;font-size:14px;margin-bottom:5px}
+.value span{font-size:13px;color:var(--muted)}
+.services{background:#f0f5f2}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;min-height:260px;box-shadow:0 6px 24px rgba(20,55,51,.025)}
+.card-num{color:#83a59a;font-size:12px;font-weight:800;letter-spacing:.12em}
+.card h3{font-size:19px;line-height:1.3;margin:13px 0 11px}
+.card p{font-size:14px;color:var(--muted);margin:0 0 14px}
+.card ul{padding-left:18px;margin:0;color:#46615e;font-size:13px}
+.card li{margin:5px 0}
+.cta-strip{margin-top:30px;background:var(--deep);border-radius:20px;padding:26px 30px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.cta-strip p{margin:5px 0 0;color:#c6d9d2;font-size:14px}
+.cta-strip h3{margin:0;font-size:20px}
+.partner{background:#fff}
+.partner-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.partner-card{padding:30px;border-radius:var(--radius);background:var(--mint)}
+.partner-card.dark{background:var(--deep);color:#fff}
+.partner-card h3{font-size:22px;margin:0 0 12px}
+.partner-card p{margin:0;color:#5b716d;font-size:15px}
+.partner-card.dark p{color:#d1e0da}
+.offer-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.offer{border:1px solid var(--line);border-radius:15px;padding:18px;display:flex;gap:13px;background:#fff}
+.offer-icon{width:31px;height:31px;flex:0 0 31px;border-radius:10px;background:var(--mint);display:grid;place-items:center;color:var(--teal);font-weight:800}
+.offer b{display:block;font-size:14px;margin-bottom:3px}
+.offer span{display:block;font-size:13px;color:var(--muted)}
+.business{background:#f0f5f2}
+.business-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
+.business-panel{background:var(--deep);color:#fff;border-radius:var(--radius);padding:35px}
+.business-panel h3{font-size:24px;line-height:1.25;margin:0 0 15px}
+.business-panel p{color:#d1e0da;font-size:14px;margin:0}
+.business-list{display:grid;gap:13px}
+.business-item{display:flex;gap:15px;align-items:flex-start;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.business-item:last-child{border:0}
+.business-item i{font-style:normal;color:var(--teal);font-weight:800}
+.business-item b{display:block;font-size:15px}
+.business-item span{font-size:13px;color:var(--muted)}
+.approach-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.step{padding:20px 17px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.step span{font-size:12px;color:var(--teal);font-weight:800}
+.step b{display:block;margin:9px 0 6px;font-size:15px}
+.step p{font-size:12px;color:var(--muted);margin:0}
+.final{background:var(--deep);color:#fff;padding:82px 0}
+.final-grid{display:grid;grid-template-columns:1fr .8fr;gap:55px;align-items:center}
+.final h2{max-width:650px}
+.final p{color:#d0dfd9;font-size:16px;max-width:650px}
+.audience{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
+.audience span{font-size:12px;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 11px;color:#d9e8e2}
+.contact-box{background:#fff;color:var(--ink);border-radius:20px;padding:28px}
+.contact-box h3{font-size:21px;margin:0 0 8px}
+.contact-box p{font-size:13px;color:var(--muted);margin:0 0 18px}
+.contact-row{padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.contact-row small{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.contact-row strong{overflow-wrap:anywhere}
+.contact-placeholder{color:#8a9995;font-weight:500}
+footer{background:#0d2927;color:#b8cbc4;padding:25px 0;font-size:12px}
+.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}
+footer strong{color:#fff}
+@media(max-width:900px){
+ nav{display:none;position:absolute;top:81px;left:0;right:0;background:var(--paper);padding:18px 24px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}
+ nav.open{display:flex}.menu-toggle{display:block}.nav-cta{display:none}
+ .hero-grid,.intro-grid,.business-grid,.final-grid{grid-template-columns:1fr;gap:32px}
+ .hero{padding:75px 0}.hero-note{max-width:600px}
+ .cards{grid-template-columns:repeat(2,1fr)}.approach-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:620px){
+ .container{width:min(100% - 32px,1160px)}
+ section{padding:65px 0}.hero{padding:65px 0}
+ .hero p{font-size:16px}.hero-note{padding-left:18px}
+ .cards,.partner-grid,.offer-list{grid-template-columns:1fr}
+ .values{grid-template-columns:1fr;gap:17px}
+ .approach-grid{grid-template-columns:1fr 1fr}
+ .cta-strip{align-items:flex-start;flex-direction:column}
+ .footer-row{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Центр образовательных технологий — главная">
+      <span class="brand-mark">ЦОТ</span>
+      <span>Центр образовательных технологий<small>Методология · развитие · партнёрство</small></span>
+    </a>
+    <nav id="mainNav">
+      <a href="#about">О центре</a><a href="#directions">Направления</a><a href="#uzbekistan">Узбекистан</a><a href="#business">Для бизнеса</a><a href="#approach">Как работаем</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Обсудить сотрудничество</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Россия · Узбекистан · международное сотрудничество</div>
+      <h1>Проектируем образовательные системы. Развиваем человеческий капитал.</h1>
+      <p>Помогаем образовательным организациям создавать методическую основу, развивать педагогические команды и внедрять современные образовательные решения.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Обсудить образовательный проект</a>
+        <a class="btn btn-secondary" href="#uzbekistan">Стать партнёром</a>
+      </div>
+      <div class="hero-tags"><span>Методическое проектирование</span><span>Развитие кадров</span><span>Образовательные технологии</span></div>
+    </div>
+    <div class="hero-note">
+      <strong>Образование — основа развития общества, предпринимательства и экономики.</strong>
+      Мы рассматриваем образовательные проекты как долгосрочные системы, которые можно создавать, совершенствовать и масштабировать.
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-head"><div class="kicker">О центре</div><h2>От образовательной идеи — к работающей системе</h2>
+      <p class="lead">Современной образовательной организации необходимы не только квалифицированные педагоги и материальная база. Ей нужны целостная концепция, методическая система, эффективные процессы и возможности для постоянного развития.</p>
+    </div>
+    <div class="intro-grid">
+      <div>
+        <p>Центр образовательных технологий — экспертно-методическая организация, специализирующаяся на разработке образовательных решений, создании методических систем, развитии педагогических кадров и внедрении современных образовательных технологий.</p>
+        <p>Мы объединяем методологическую разработку, практический опыт организации образовательной деятельности, подготовку специалистов и сопровождение внедрения образовательных решений.</p>
+        <p>Наша задача — превращать образовательные идеи в работающие модели, которые могут применяться, развиваться и масштабироваться в различных образовательных организациях.</p>
+      </div>
+      <div class="intro-aside">
+        <strong>Создаём не отдельные документы, а взаимосвязанную образовательную систему.</strong>
+        <p>От анализа потребностей и проектирования концепции до подготовки специалистов, запуска и дальнейшего совершенствования образовательной деятельности.</p>
+        <div class="values">
+          <div class="value"><b>Системность</b><span>Связь целей, программ и процессов</span></div>
+          <div class="value"><b>Практичность</b><span>Решения для реальной работы</span></div>
+          <div class="value"><b>Развитие</b><span>Возможность адаптации и роста</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="directions">
+  <div class="container">
+    <div class="section-head"><div class="kicker">Экспертиза и направления</div><h2>Комплексные решения для сферы образования</h2>
+      <p class="lead">Работаем с образовательными организациями, педагогическими командами и предпринимателями, развивающими проекты в сфере образования.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="card-num">01 / СЕКТОР</div><h3>Развитие частного образования</h3><p>Методическое и организационное сопровождение частных школ, детских садов и организаций дополнительного образования.</p><ul><li>Концепции и образовательные модели</li><li>Методические базы и программы</li><li>Сопровождение запуска новых направлений</li></ul></article>
+      <article class="card"><div class="card-num">02 / КАДРЫ</div><h3>Профессиональное развитие педагогов</h3><p>Развитие кадрового потенциала и профессиональных сообществ.</p><ul><li>Обучение современным методикам</li><li>Подготовка педагогов-наставников</li><li>Развитие цифровых и управленческих компетенций</li></ul></article>
+      <article class="card"><div class="card-num">03 / ИНЖЕНЕРИЯ</div><h3>Инженерное и технологическое образование</h3><p>Решения для формирования инженерного мышления, технических и исследовательских компетенций.</p><ul><li>Робототехника и конструирование</li><li>Программирование и проектирование</li><li>Инженерные школы и лаборатории</li></ul></article>
+      <article class="card"><div class="card-num">04 / ЦИФРОВАЯ СРЕДА</div><h3>Цифровое образование</h3><p>Внедрение современных инструментов и образовательных форматов.</p><ul><li>Цифровая грамотность педагогов</li><li>Искусственный интеллект в образовании</li><li>Электронные материалы и курсы</li></ul></article>
+      <article class="card"><div class="card-num">05 / ДОСТУПНОСТЬ</div><h3>Инклюзивное образование</h3><p>Методическая поддержка создания доступной и развивающей образовательной среды.</p><ul><li>Адаптация программ</li><li>Индивидуальные образовательные маршруты</li><li>Подготовка и поддержка педагогов</li></ul></article>
+      <article class="card"><div class="card-num">06 / СИСТЕМА</div><h3>Нормативно-методическое сопровождение</h3><p>Помощь в формировании системной основы деятельности образовательной организации.</p><ul><li>Положения, стандарты и регламенты</li><li>Образовательная документация</li><li>Мониторинг качества и методическая работа</li></ul></article>
+    </div>
+    <div class="cta-strip"><div><h3>Нужна методическая система для вашей организации?</h3><p>Расскажите о задаче — обсудим возможный формат работы.</p></div><a class="btn btn-primary" href="#contact">Получить консультацию</a></div>
+  </div>
+</section>
+
+<section class="partner" id="uzbekistan">
+  <div class="container">
+    <div class="section-head"><div class="kicker">Международное взаимодействие</div><h2>Образовательное сотрудничество Россия — Узбекистан</h2>
+      <p class="lead">Рассматриваем Республику Узбекистан как перспективное направление международного профессионального взаимодействия. Открыты к диалогу с государственными и частными образовательными организациями, предпринимательским сообществом и экспертами.</p>
+    </div>
+    <div class="partner-grid">
+      <div class="partner-card"><h3>Партнёрство, основанное на практических задачах</h3><p>Готовы участвовать в совместных образовательных инициативах, обмене профессиональным опытом и разработке решений, учитывающих потребности образовательного рынка Узбекистана.</p></div>
+      <div class="partner-card dark"><h3>От профессионального диалога — к совместным проектам</h3><p>Предлагаем начать со знакомства, обсуждения актуальных задач и определения направлений взаимного интереса.</p></div>
+    </div>
+    <div class="offer-list">
+      <div class="offer"><div class="offer-icon">01</div><div><b>Методическая экспертиза</b><span>Создание и совершенствование образовательных систем, программ и методических баз.</span></div></div>
+      <div class="offer"><div class="offer-icon">02</div><div><b>Развитие частных образовательных проектов</b><span>Проектирование концепций, методических моделей и подготовка педагогических команд.</span></div></div>
+      <div class="offer"><div class="offer-icon">03</div><div><b>Подготовка кадров</b><span>Профессиональное развитие педагогов, наставничество и обмен практическим опытом.</span></div></div>
+      <div class="offer"><div class="offer-icon">04</div><div><b>Современные образовательные технологии</b><span>Разработка и адаптация инженерных, цифровых и исследовательских программ.</span></div></div>
+      <div class="offer"><div class="offer-icon">05</div><div><b>Экспертное сопровождение</b><span>Консультационная и методическая поддержка образовательных инициатив.</span></div></div>
+      <div class="offer"><div class="offer-icon">06</div><div><b>Международные проекты</b><span>Профессиональные площадки, мероприятия и долгосрочные партнёрские инициативы.</span></div></div>
+    </div>
+    <div style="text-align:center;margin-top:30px"><a class="btn btn-primary" href="#contact">Обсудить партнёрство в Узбекистане</a></div>
+  </div>
+</section>
+
+<section class="business" id="business">
+  <div class="container business-grid">
+    <div class="business-panel"><div class="eyebrow">Для предпринимателей и организаций</div><h3>Образование — пространство для социальных и экономических инициатив</h3><p>Развитие частных образовательных организаций, создание современных учебных центров, подготовка квалифицированных педагогов и внедрение новых технологий открывают возможности для предпринимательства и инвестиций.</p><div style="margin-top:24px"><a class="btn btn-primary" href="#contact">Обсудить мой проект</a></div></div>
+    <div><div class="kicker">Сотрудничество с бизнесом</div><h2>Экспертно-методический партнёр для образовательных проектов</h2>
+      <div class="business-list">
+        <div class="business-item"><i>→</i><div><b>Создание образовательного бизнеса</b><span>Проектирование концепции школы, детского сада или учебного центра.</span></div></div>
+        <div class="business-item"><i>→</i><div><b>Развитие действующей организации</b><span>Разработка методической основы и совершенствование образовательных процессов.</span></div></div>
+        <div class="business-item"><i>→</i><div><b>Новые образовательные продукты</b><span>Разработка программ, направлений и учебно-методических решений.</span></div></div>
+        <div class="business-item"><i>→</i><div><b>Подготовка и развитие кадров</b><span>Обучение специалистов, наставничество и поддержка педагогических команд.</span></div></div>
+        <div class="business-item"><i>→</i><div><b>Совместные инициативы</b><span>Экспертные встречи, конференции и международные образовательные проекты.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="container">
+    <div class="section-head"><div class="kicker">Принципы работы</div><h2>Пять этапов системного развития</h2><p class="lead">Не просто передаём образовательные материалы, а создаём условия для самостоятельного и устойчивого развития организации.</p></div>
+    <div class="approach-grid">
+      <div class="step"><span>ЭТАП 01</span><b>Анализ потребностей</b><p>Изучаем задачи организации, рынка и целевой аудитории.</p></div>
+      <div class="step"><span>ЭТАП 02</span><b>Проектирование</b><p>Формируем образовательную концепцию и модель.</p></div>
+      <div class="step"><span>ЭТАП 03</span><b>Методическая разработка</b><p>Готовим программы, документы, стандарты и материалы.</p></div>
+      <div class="step"><span>ЭТАП 04</span><b>Подготовка специалистов</b><p>Обучаем педагогов и организуем наставничество.</p></div>
+      <div class="step"><span>ЭТАП 05</span><b>Внедрение и развитие</b><p>Сопровождаем запуск, оцениваем результаты и совершенствуем систему.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contact">
+  <div class="container final-grid">
+    <div>
+      <div class="eyebrow">Открыты к сотрудничеству</div>
+      <h2>Давайте обсудим возможности совместной работы</h2>
+      <p>Приглашаем к диалогу Торгово-промышленную палату Республики Узбекистан, предпринимателей, руководителей образовательных организаций и представителей экспертного сообщества.</p>
+      <p>Предлагаем начать с рабочей встречи: познакомиться, представить компетенции Центра, обсудить потребности и определить перспективные направления сотрудничества.</p>
+      <div class="audience"><span>Руководители школ и детских садов</span><span>Предприниматели и инвесторы</span><span>Образовательные центры</span><span>Профессиональные сообщества</span></div>
+      <a class="btn btn-primary" href="mailto:">Написать нам</a>
+    </div>
+    <div class="contact-box">
+      <h3>Связаться с Центром</h3>
+      <p>Добавьте актуальные контакты, чтобы посетители сайта могли направить запрос или договориться о встрече.</p>
+      <div class="contact-row"><small>Электронная почта</small><strong class="contact-placeholder">Укажите рабочий e-mail</strong></div>
+      <div class="contact-row"><small>Телефон / WhatsApp</small><strong class="contact-placeholder">Укажите номер для связи</strong></div>
+      <div class="contact-row"><small>География сотрудничества</small><strong>Россия · Республика Узбекистан · международные проекты</strong></div>
+      <div class="contact-row"><small>Формат первого контакта</small><strong>Знакомство · консультация · рабочая встреча</strong></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="container footer-row"><div><strong>Центр образовательных технологий</strong><br>Проектирование · методология · развитие образования</div><div>Россия — Узбекистан · Международное сотрудничество</div><div>© <span id="year"></span> Центр образовательных технологий</div></div></footer>
+<script>
+const toggle=document.getElementById('menuToggle');
+const nav=document.getElementById('mainNav');
+toggle.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
